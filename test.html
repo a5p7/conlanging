@@ -4,9 +4,7 @@
 <html lang="en-uk">
 
 <head>
-    <script>
-        // placeholder
-        </script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     </head>
 
 <body>
@@ -31,18 +29,71 @@
         </div>
     <br>
     <!-- start input thjiongy -->
-    <input id="englishInput" type="text"
-        placeholder="type english word ngeehihihahaa"
-        >
-    <button type="button">
+    <h1>yoink word translations thruy wiktioanry</h1>
+    <form class="form-inline">
+        <input type="text" id="origin" class="lang" value="en">
+        <input type="text" id="target" class="lang" value="en,en">
+        <input type="text" id="word" class="search-query">
+        <button class="btn btn-primary">translate</button>
+        </form>
+    <div id="result" class="hide">
+        <h2>Results</h2>
+        <ul></ul>
+        </div>
+    <!--
+    <input id="englishInput" type="text" placeholder="type english word ngeehihihahaa">
+    <button id="translateButton" type="button">
         translate !!
         </button>
+    <button id="yoinkButton" type="button" onclick="createWiktionaryLink()">
+        yoink wiktionary link
+        </button>
+        -->
     </body>
+
+<script type="text/javascript">
+$('form').submit(translate);
+$('#word').focus();
+
+function show_result(data, language) {
+    $.each(data.query.pages, function(page_id, page) {
+        if (page.iwlinks === undefined) {
+            $("#result ul").append('no results');
+            return false;
+            }
+        $.each(page.iwlinks, function(ordinal, translatedWord) {
+            var interwikiReturnString = translatedWord['*'];
+            interwikiReturnString = interwikiReturnString.replace('Special:Search/', '').replace('_', ' ');
+            $("#result ul").append('<li>' + language + ': ' + interwikiReturnString + '</li>');
+            })
+        })
+    }
+
+function translate() {
+    $.each($('#target').val().split(','), function(ordinal, language) {
+        $.ajax({
+            url: 'http://' + $('#origin').val() + '.wiktionary.org/w/api.php',
+            data: {
+                action: 'query',
+                prop: 'iwlinks',
+                format: 'json',
+                iwlimit: 30,
+                iwprefix: language,
+                titles: $('#word').val(),
+                },
+            dataType: 'jsonp',
+            success: function(data) {
+                show_result(data, language);
+                }
+            });
+        $("#result ul").text('');
+        });
+    return false;
+    }
+    </script>
     </html>
 
-
 <style>
-    
 :root {
     --primary-text-colour: green;
     --primary-header-size: larger;
