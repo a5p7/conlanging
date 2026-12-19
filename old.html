@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+
+<html lang="en-uk">
+
+<head>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    </head>
+
+<body>
+    <span class="srcLinkCategoryHeader">
+        chinese langs uwu
+        </span>
+    <div>
+        <a class="srcLinkTitle" href="https://www.dong-chinese.com/wiki" rel="noreferrer" target="_blank" class="external">
+            Chinese Character Wiki
+            </a>
+        <span class="srcLinkInfo">
+            Chinese Character Wiki is a free and open source dictionary for hundreds of Chinese characters, including their stroke orders, pronunciations, definitions, examples, origins, etymologies, and component breakdowns.
+            </span> 
+        </div>
+    <div>
+        <a class="srcLinkTitle" href="https://www.dong-chinese.com/wiki" rel="noreferrer" target="_blank" class="external">
+            Chinese Character Wiki
+            </a>
+        <span class="srcLinkInfo">
+            Chinese Character Wiki is a free and open source dictionary for hundreds of Chinese characters, including their stroke orders, pronunciations, definitions, examples, origins, etymologies, and component breakdowns.
+            </span> 
+        </div>
+    <br>
+    <!-- start input thjiongy -->
+    <h1>yoink word translations thruy wiktioanry</h1>
+    <form class="form-inline">
+        <input type="text" id="origin" class="lang" value="en" placeholder="input language">
+        <input type="text" id="target" class="lang" value="en,en" placeholder="outpuit labnagauge">
+        <input type="text" id="word" class="search-query" placeholder="desired word to translatye">
+        <button class="btn btn-primary">translate</button>
+        </form>
+    <div id="result" class="hide">
+        <h2>Results</h2>
+        <ul></ul>
+        </div>
+    
+    <input id="englishInput" type="text" placeholder="type english word ngeehihihahaa">
+    <button id="translateButton" type="button">
+        translate !!
+        </button>
+    <button id="yoinkButton" type="button" onclick="createWiktionaryLink()">
+        yoink wiktionary link
+        </button>
+        
+    </body>
+
+<script type="text/javascript">
+$('form').submit(translate);
+$('#word').focus();
+
+function show_result(data, language) {
+    $.each(data.query.pages, function(page_id, page) {
+        if (page.iwlinks === undefined) {
+            $("#result ul").append('no results');
+            return false;
+            }
+        $.each(page.iwlinks, function(ordinal, translatedWord) {
+            var interwikiReturnString = translatedWord['*'];
+            interwikiReturnString = interwikiReturnString.replace('Special:Search/', '').replace('_', ' ');
+            $("#result ul").append('<li>' + language + ': ' + interwikiReturnString + '</li>');
+            })
+        })
+    }
+
+function translate() {
+    $.each($('#target').val().split(','), function(ordinal, language) {
+        $.ajax({
+            url: 'http://' + $('#origin').val() + '.wiktionary.org/w/api.php',
+            data: {
+                action: 'query',
+                prop: 'iwlinks',
+                format: 'json',
+                iwlimit: 30,
+                iwprefix: language,
+                titles: $('#word').val(),
+                },
+            dataType: 'jsonp',
+            success: function(data) {
+                show_result(data, language);
+                }
+            });
+        $("#result ul").text('');
+        });
+    return false;
+    }
+    </script>
+    </html>
+
+<style>
+:root {
+    --primary-text-colour: green;
+    --primary-header-size: larger;
+    --universal-indent: 50px;
+    }
+span.srcLinkInfo {
+    display: block;
+    color: var(--primary-text-colour);
+    margin-left: var(--universal-indent);
+    }
+.srcLinkCategoryHeader {
+    font-size: var(--primary-header-size);
+    }
+.srcLinkTitle:link {
+    color: blue;
+    }
+.srcLinkTitle:hover {
+    color: green;
+    }
+.srcLinkTitle:visited {
+    color: gold;
+    }
+
+    </style>
